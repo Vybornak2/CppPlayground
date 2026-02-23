@@ -1,0 +1,15 @@
+[project]
+name = "cpp_playground_ext"
+version = "0.1.0"
+requires-python = "==3.13.*"
+
+[build-system]
+requires = ["scikit-build-core", "nanobind"]
+build-backend = "scikit_build_core.build"
+
+[tool.scikit-build]
+cmake.version = ">=3.28"
+build-dir = "build"
+# Redirect mode is the simplest for extension modules
+editable.mode = "redirect" 
+install.components = ["python_modules"]

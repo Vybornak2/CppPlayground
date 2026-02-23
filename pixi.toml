@@ -1,0 +1,24 @@
+[workspace]
+name = "CppPlayground"
+version = "0.1.0"
+description = "Modern C++23 and Python HPC Sandbox"
+authors = ["Jan Vyborny"]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.13.*"
+cxx-compiler = ">=1.7.0"             # This pulls in modern GCC/Clang
+cmake = ">=3.28"
+ninja = ">=1.11"
+nanobind = ">=2.0"
+lapack = ">=3.9"
+pytest = ">=8.0"
+pip = ">=24.0"
+scikit-build-core = ">=0.11.6,<0.12"
+
+[tasks]
+lint = "ruff check ."
+format = "ruff format ."
+test-py = "pytest"
+build-ext = "pip install --no-build-isolation -e ."
